@@ -1,0 +1,15 @@
+/out/
+/work/
+.env
+.env.*
+*.zip
+*.bak*
+*.log
+.DS_Store
+Thumbs.db
+*.mp4
+*.mov
+*.wav
+*.mp3
+__pycache__/
+*.pyc

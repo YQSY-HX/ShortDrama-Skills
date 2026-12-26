@@ -1,0 +1,347 @@
+{
+  "version": "0.2.0",
+  "style": "写实悬疑，冷暖对照，保留微小表情",
+  "language": "美式英语",
+  "max_clip_ms": 8000,
+  "assets": {
+    "ROOM": {
+      "kind": "scene",
+      "name": "Bellport 修表铺"
+    },
+    "NORA": {
+      "kind": "character",
+      "name": "Nora"
+    },
+    "WATCH": {
+      "kind": "prop",
+      "name": "银怀表"
+    },
+    "NOTE": {
+      "kind": "prop",
+      "name": "折纸"
+    },
+    "TICKET": {
+      "kind": "prop",
+      "name": "车票"
+    }
+  },
+  "episodes": [
+    {
+      "title": "纸条",
+      "duration_ms": 12000,
+      "blocks": [
+        {
+          "id": "B01",
+          "start": {
+            "ROOM": {
+              "light": "左窗蓝色暮光，右侧暖灯",
+              "ambience": "远处列车低鸣",
+              "axis": "窗在左、门在右，机位留在桌前",
+              "condition": "灯亮、窗闭"
+            },
+            "NORA": {
+              "position": "工作台后",
+              "pose": "坐姿，双手靠近桌沿",
+              "gaze": "桌面",
+              "left": "-",
+              "right": "-",
+              "phase": "尚未拿表",
+              "appearance": "黑短卷发，深绿工作衫"
+            },
+            "WATCH": {
+              "condition": "桌中央，内外盖闭合，停在6:10"
+            }
+          },
+          "shots": [
+            {
+              "id": "S01",
+              "ms": 2500,
+              "camera": "中近景，固定",
+              "visual": "@NORA用左手从桌面托起@WATCH。",
+              "sound": "表链轻擦木桌",
+              "mood": "平静",
+              "intensity": 2,
+              "cue": "起",
+              "changes": {
+                "NORA": {
+                  "pose": "坐姿，左手抬到桌面上方",
+                  "gaze": "怀表",
+                  "left": "WATCH",
+                  "phase": "已托稳表"
+                },
+                "WATCH": {
+                  "condition": "内外盖闭合，停在6:10"
+                }
+              },
+              "finishes": "LiftWatch"
+            },
+            {
+              "id": "S02",
+              "ms": 3500,
+              "camera": "从桌前推至手部特写",
+              "visual": "@NORA右手掀开@WATCH外盖，@NOTE落到灯下，左手稳住表。",
+              "sound": "金属轻弹，纸片落桌",
+              "mood": "疑惑",
+              "intensity": 4,
+              "cue": "续",
+              "changes": {
+                "WATCH": {
+                  "condition": "外盖开启、内盖闭合，停在6:10"
+                },
+                "NOTE": {
+                  "condition": "折好落在灯下"
+                },
+                "NORA": {
+                  "phase": "外盖已开，右手松开盖子",
+                  "gaze": "纸条"
+                }
+              },
+              "finishes": "OpenOuter"
+            }
+          ],
+          "slots": {
+            "NORA": 1,
+            "ROOM": 2,
+            "WATCH": 3
+          }
+        },
+        {
+          "id": "B02",
+          "start": {
+            "ROOM": {
+              "light": "左窗蓝色暮光，右侧暖灯",
+              "ambience": "远处列车低鸣",
+              "axis": "窗在左、门在右，机位留在桌前",
+              "condition": "灯亮、窗闭"
+            },
+            "NORA": {
+              "position": "工作台后",
+              "pose": "坐姿，左手抬到桌面上方",
+              "gaze": "纸条",
+              "left": "WATCH",
+              "right": "-",
+              "phase": "外盖已开，右手松开盖子",
+              "appearance": "黑短卷发，深绿工作衫"
+            },
+            "WATCH": {
+              "condition": "外盖开启、内盖闭合，停在6:10"
+            },
+            "NOTE": {
+              "condition": "折好落在灯下"
+            }
+          },
+          "shots": [
+            {
+              "id": "S03",
+              "ms": 2000,
+              "camera": "俯拍特写，固定",
+              "visual": "@NORA用右手在桌面摊开@NOTE，左手托表不动。",
+              "sound": "纸张展开",
+              "mood": "疑惑",
+              "intensity": 5,
+              "cue": "换",
+              "changes": {
+                "NOTE": {
+                  "condition": "已摊开在灯下"
+                },
+                "NORA": {
+                  "phase": "右手按住纸角，尚未读出"
+                }
+              },
+              "finishes": "Unfold"
+            },
+            {
+              "id": "S04",
+              "ms": 4000,
+              "camera": "切正面近景，缓推",
+              "visual": "@NORA念出@NOTE上的文字，移开右手，看向左手的@WATCH。",
+              "sound": "短促吸气",
+              "mood": "悬念",
+              "intensity": 6,
+              "cue": "停",
+              "changes": {
+                "NORA": {
+                  "phase": "纸条已读，右手离开纸张，尚未听表",
+                  "gaze": "怀表"
+                }
+              },
+              "finishes": "ReadNote",
+              "dialogue": {
+                "speaker": "NORA",
+                "words": "Don’t fix it. Listen.",
+                "tone": "低声，略迟疑",
+                "ms": 2400
+              }
+            }
+          ],
+          "slots": {
+            "NORA": 1,
+            "ROOM": 2,
+            "WATCH": 3
+          }
+        }
+      ]
+    },
+    {
+      "title": "车票",
+      "duration_ms": 12000,
+      "blocks": [
+        {
+          "id": "B03",
+          "start": {
+            "ROOM": {
+              "light": "左窗蓝色暮光，右侧暖灯",
+              "ambience": "远处列车低鸣",
+              "axis": "窗在左、门在右，机位留在桌前",
+              "condition": "灯亮、窗闭"
+            },
+            "NORA": {
+              "position": "工作台后",
+              "pose": "坐姿，左手抬到桌面上方",
+              "gaze": "怀表",
+              "left": "WATCH",
+              "right": "-",
+              "phase": "纸条已读，右手离开纸张，尚未听表",
+              "appearance": "黑短卷发，深绿工作衫"
+            },
+            "WATCH": {
+              "condition": "外盖开启、内盖闭合，停在6:10"
+            },
+            "NOTE": {
+              "condition": "已摊开在灯下"
+            }
+          },
+          "shots": [
+            {
+              "id": "S05",
+              "ms": 3000,
+              "camera": "左侧近景，跟随手部",
+              "visual": "@NORA保持左手托表，将@WATCH贴到左耳，轻轻一摇，停住。",
+              "sound": "暗格发出咔嗒声",
+              "mood": "疑惑",
+              "intensity": 5,
+              "cue": "停",
+              "changes": {
+                "NORA": {
+                  "pose": "坐姿，表贴左耳",
+                  "gaze": "左下方",
+                  "phase": "已听到暗格声，尚未打开内盖"
+                }
+              },
+              "finishes": "Listen"
+            },
+            {
+              "id": "S06",
+              "ms": 2000,
+              "camera": "切手部特写",
+              "visual": "@NORA将左手放低到胸前，用右手指尖拨开@WATCH内盖，露出@TICKET一角。",
+              "sound": "内盖轻响",
+              "mood": "紧张",
+              "intensity": 7,
+              "cue": "起",
+              "changes": {
+                "NORA": {
+                  "pose": "坐姿，左手托表在胸前",
+                  "phase": "内盖已开，右手松开内盖",
+                  "gaze": "票角"
+                },
+                "WATCH": {
+                  "condition": "内外盖均打开，停在6:10"
+                },
+                "TICKET": {
+                  "condition": "仍在暗格中，露出一角"
+                }
+              },
+              "finishes": "OpenInner"
+            }
+          ],
+          "slots": {
+            "NORA": 1,
+            "ROOM": 2,
+            "WATCH": 3
+          }
+        },
+        {
+          "id": "B04",
+          "start": {
+            "ROOM": {
+              "light": "左窗蓝色暮光，右侧暖灯",
+              "ambience": "远处列车低鸣",
+              "axis": "窗在左、门在右，机位留在桌前",
+              "condition": "灯亮、窗闭"
+            },
+            "NORA": {
+              "position": "工作台后",
+              "pose": "坐姿，左手托表在胸前",
+              "gaze": "票角",
+              "left": "WATCH",
+              "right": "-",
+              "phase": "内盖已开，右手松开内盖",
+              "appearance": "黑短卷发，深绿工作衫"
+            },
+            "WATCH": {
+              "condition": "内外盖均打开，停在6:10"
+            },
+            "NOTE": {
+              "condition": "已摊开在灯下"
+            },
+            "TICKET": {
+              "condition": "仍在暗格中，露出一角"
+            }
+          },
+          "shots": [
+            {
+              "id": "S07",
+              "ms": 3000,
+              "camera": "微距，焦点跟随票面",
+              "visual": "@NORA用右手抽出@TICKET，票上印着 APR 09，左手仍托表。",
+              "sound": "纸边擦过金属",
+              "mood": "震惊",
+              "intensity": 8,
+              "cue": "续",
+              "changes": {
+                "NORA": {
+                  "right": "TICKET",
+                  "gaze": "票面日期",
+                  "phase": "已抽出票，未开口"
+                },
+                "TICKET": {
+                  "condition": "正面朝向 Nora，显示 APR 09"
+                }
+              },
+              "finishes": "TakeTicket"
+            },
+            {
+              "id": "S08",
+              "ms": 4000,
+              "camera": "反打近景，缓慢拉远",
+              "visual": "@NORA低声发问，视线由@TICKET转到左窗外的车站，双手保持。",
+              "sound": "远处列车低鸣",
+              "mood": "悬念",
+              "intensity": 7,
+              "cue": "换",
+              "changes": {
+                "NORA": {
+                  "gaze": "左窗外车站",
+                  "phase": "问话已结束，持表和车票静止"
+                }
+              },
+              "finishes": "Ask",
+              "dialogue": {
+                "speaker": "NORA",
+                "words": "Tomorrow?",
+                "tone": "惊疑",
+                "ms": 1200
+              }
+            }
+          ],
+          "slots": {
+            "NORA": 1,
+            "ROOM": 2,
+            "WATCH": 3
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "project_name": "末班之前",
+  "source_file": "原剧本.md",
+  "target_market": "US",
+  "target_language": "en-US",
+  "adaptation_level": "standard",
+  "genre": "悬疑",
+  "visual_preset": "写实",
+  "script_include_zh_translation": true,
+  "prompt_include_zh_translation": false,
+  "video_subtitles": "none",
+  "max_clip_duration_seconds": 8,
+  "world_setting_done": true,
+  "characters_done": true,
+  "language_relationships_done": true,
+  "cultural_consistency_checked": false,
+  "total_episodes": 2,
+  "episodes_done": [
+    1,
+    2
+  ],
+  "current_episode": 2,
+  "prompts_done": [
+    1,
+    2
+  ],
+  "references_done": [],
+  "continuity_checked_through_episode": 0,
+  "dialogue_register_checked_through_episode": 0,
+  "reference_locale_checked_through_episode": 0,
+  "created_at": "2026-12-20",
+  "updated_at": "2026-12-20"
+}
